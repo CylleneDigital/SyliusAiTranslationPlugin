@@ -43,3 +43,4 @@ table below.
 | 0023 | [A deleted channel keeps its overrides, suggestions and journal](0023-deleted-channel-keeps-its-translations.md) (superseded by 0025) |
 | 0024 | [The guard against double billing is the engine's, by its contract](0024-double-billing-guard-is-the-engines-contract.md) (supersedes 0022) |
 | 0025 | [A deleted channel takes its overrides and suggestions along, its journal stays](0025-a-deleted-channel-takes-its-translations-along.md) (supersedes 0023) |
+| 0026 | [A Sylius version is dropped once it no longer receives security fixes](0026-sylius-version-dropped-with-its-security-fixes.md) |

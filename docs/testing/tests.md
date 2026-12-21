@@ -67,7 +67,7 @@ before each scenario: Sylius' purge truncates the tables behind the engine's bac
 
 ## Continuous integration
 
-The matrix runs every level on Sylius 2.1, 2.2 and 2.3, PHP 8.3 to 8.5, on MySQL 8.4, and on the
+The matrix runs every level on Sylius 2.2 and 2.3, PHP 8.3 to 8.5, on MySQL 8.4, and on the
 primary combination on MySQL 8.0, MariaDB 10.11 and 11.4, PostgreSQL 15 to 17; the `@javascript`
 scenarios only run on the primary combination. A separate job runs PHPUnit and the static checks
 on the oldest engine release the constraint allows, and a weekly one on the engine's unreleased

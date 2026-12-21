@@ -1,6 +1,6 @@
 # Upgrade guide
 
-This file lists, one major version at a time, what has to change in a project already using the
+This file lists, version by version, what has to change in a project already using the
 plugin.
 
 The plugin plugs two screens into the Sylius back office through routes, Twig hooks and a menu
@@ -12,4 +12,9 @@ therefore be written here before it is released, together with the exact steps t
 The engine has its own guide:
 [`cyllene-digital/ai-translation-bundle`](https://github.com/CylleneDigital/AiTranslationBundle/blob/main/UPGRADE.md).
 
-`v1.0.0` is the first release: there is nothing to upgrade from yet.
+## 1.3.0
+
+- Sylius 2.1 is no longer supported: it does not receive security fixes any more. The plugin requires
+  Sylius 2.2 or later. A shop on Sylius 2.1 stays on the 1.2 releases until it upgrades Sylius, by
+  following the Sylius upgrade guide. Nothing else changes: no migration, no asset to rebuild, no
+  configuration to change.
