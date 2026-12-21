@@ -139,11 +139,11 @@ final class PermissionsTest extends WebTestCase
 
         $this->client->request('GET', '/admin/translations/suggestions');
         self::assertResponseIsSuccessful();
-        self::assertStringContainsString('Use the form above', (string) $this->client->getResponse()->getContent());
+        self::assertSelectorTextContains('body', 'Use the form above');
 
         // The filter form sent as it is, every field on its first choice, narrows nothing.
         $this->client->request('GET', '/admin/translations/suggestions', ['criteria' => ['catalogue' => '', 'locale' => '', 'failed' => '', 'search' => ['value' => '']]]);
-        self::assertStringContainsString('Use the form above', (string) $this->client->getResponse()->getContent());
+        self::assertSelectorTextContains('body', 'Use the form above');
         $this->client->request('GET', '/admin/translations/suggestions', ['criteria' => ['search' => ['value' => 'nothing-like-this']]]);
         self::assertStringNotContainsString('Use the form above', (string) $this->client->getResponse()->getContent());
 
