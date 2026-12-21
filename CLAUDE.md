@@ -118,6 +118,10 @@ the schema from the mapping (`database_setup: schema`), the MySQL and MariaDB jo
   application's `preinstall` merges it into its own `package.json`. The 3.x loader requires
   `webpack/lib/dependencies/LoaderDependency`, gone since webpack 5.112, and the Sylius 2.1 front
   build fails on it (`yarn install` runs without a lockfile).
+- **API Platform 5.1 invalidates the Sylius 2.3 container** (`lint:container`, alias of
+  `UriVariablesFromIriInterface`): the CI keeps it below 5.1 on Sylius 2.3 (`build.yaml`, the oldest
+  engine job included, and `engine.yaml`), the plugin's own requirements stay open. Drop those steps
+  once a Sylius release includes Sylius#19440.
 - Sylius needs `ext-sodium`: a PHP without it cannot run `composer install` as is. The image of
   `compose.yml` has it.
 - In a Symfony 7.4 resolution, pin the stack (`extra.symfony.require`): Composer otherwise mixes

@@ -39,6 +39,12 @@ jobs:
                 name: Require the engine's main branch
                 run: composer require --no-update --no-interaction "cyllene-digital/ai-translation-bundle:dev-main"
 
+            # API Platform 5.1 aliases an interface that the Sylius IRI converters do not implement:
+            # the container is invalid until a Sylius release includes Sylius/Sylius#19440.
+            -
+                name: Keep API Platform below 5.1 on Sylius 2.3
+                run: composer require --no-update --no-interaction "api-platform/metadata:^4.3 || ~5.0.0" "api-platform/symfony:^4.3.17 || ~5.0.0"
+
             -
                 name: Build Sylius Test Application
                 uses: SyliusLabs/BuildTestAppAction@c3b108b5f3c299c55f429a8cf0ed88734d4f4979 # v4.3.1

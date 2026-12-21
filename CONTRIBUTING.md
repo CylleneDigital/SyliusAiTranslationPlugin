@@ -248,7 +248,8 @@ vendor/bin/behat --colors --strict --no-interaction -f progress --tags='@javascr
 PHPStan, ECS, the template and translation lints, the `@javascript` scenarios and the code coverage only run on the primary
 job (Sylius 2.3, PHP 8.4, MySQL 8.4). Before Sylius 2.3, the CI keeps `doctrine/orm` below 3.7
 (Sylius 2.1 mappings fail its validation) and Behat on 3 (Sylius 2.1 and 2.2 declare their steps in
-annotations, which Behat 4 no longer reads). The
+annotations, which Behat 4 no longer reads). On Sylius 2.3, it keeps API Platform below 5.1, until a
+Sylius release includes [Sylius#19440](https://github.com/Sylius/Sylius/pull/19440). The
 PostgreSQL jobs create the schema from the mapping instead of running the migrations. Behat
 prerequisites: [Behat](#behat).
 
