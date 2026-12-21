@@ -10,7 +10,7 @@ Composer installs both, and the engine is configured under its own
 | Component | Versions |
 |---|---|
 | PHP | `^8.3` (Symfony 8: `^8.4`), with `ext-intl` |
-| Sylius | `2.1`, `2.2`, `2.3` |
+| Sylius | `2.2`, `2.3` |
 | Symfony | `^7.4`, or `^8.0` with Sylius 2.3 |
 | Engine | `^2.0` |
 

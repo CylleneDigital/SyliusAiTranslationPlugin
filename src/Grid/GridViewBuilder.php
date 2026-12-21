@@ -28,6 +28,7 @@ final readonly class GridViewBuilder
     public function build(string $gridName, Request $request): GridViewInterface
     {
         $grid = $this->gridProvider->get($gridName);
+        /** @var array<string, mixed> $parameters */
         $parameters = $request->query->all();
 
         $criteria = GridQuery::criteria($parameters);

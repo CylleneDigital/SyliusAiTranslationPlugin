@@ -30,7 +30,7 @@ per-channel context for the AI, under human review, always.
 | Component | Versions |
 |---|---|
 | PHP | `^8.3` (Symfony 8: `^8.4`) |
-| Sylius | `2.1`, `2.2`, `2.3` |
+| Sylius | `2.2`, `2.3` |
 | Symfony | `^7.4`, or `^8.0` with Sylius 2.3 |
 | [`cyllene-digital/ai-translation-bundle`](https://packagist.org/packages/cyllene-digital/ai-translation-bundle) | `^2.0` |
 
@@ -258,7 +258,7 @@ the HTTP kernel, the suggestion workflow included.
 **The continuous integration matrix** runs the unit, integration and functional tests, 46 Behat scenarios
 (14 of them in headless Chrome, on the primary combination; 12 reading the result in the shop), PHPStan at `max` level, the coding
 standard, container, template and translation linting and a strict `composer validate` on PHP
-8.3, 8.4 and 8.5, against Sylius 2.1, 2.2 and 2.3 on MySQL 8.4 - and, on the primary
+8.3, 8.4 and 8.5, against Sylius 2.2 and 2.3 on MySQL 8.4 - and, on the primary
 combination, on MySQL 8.0, MariaDB 10.11 and 11.4, PostgreSQL 15, 16 and 17.
 
 Both screens are driven by a

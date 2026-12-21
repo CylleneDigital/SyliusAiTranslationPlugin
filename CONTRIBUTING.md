@@ -223,8 +223,8 @@ merged:
 
 | Check | What it covers |
 |---|---|
-| **`Build complete`** | Every job of the matrix (Sylius ~2.1 / ~2.2 / ~2.3 × PHP 8.3 to 8.5 on MySQL 8.4, Symfony within what each Sylius supports, plus MySQL 8.0, MariaDB 10.11 / 11.4 and PostgreSQL 15 to 17 on Sylius 2.3) and the oldest engine release the constraint allows passed the CI checks below |
-| **`Composer audit`** | Known vulnerabilities in dependencies, on the newest resolution and on the Sylius 2.1 one |
+| **`Build complete`** | Every job of the matrix (Sylius ~2.2 / ~2.3 × PHP 8.3 to 8.5 on MySQL 8.4, Symfony within what each Sylius supports, plus MySQL 8.0, MariaDB 10.11 / 11.4 and PostgreSQL 15 to 17 on Sylius 2.3) and the oldest engine release the constraint allows passed the CI checks below |
+| **`Composer audit`** | Known vulnerabilities in dependencies, on the newest resolution |
 
 ## What has to pass before a pull request
 
@@ -246,9 +246,9 @@ vendor/bin/behat --colors --strict --no-interaction -f progress --tags='@javascr
 ```
 
 PHPStan, ECS, the template and translation lints, the `@javascript` scenarios and the code coverage only run on the primary
-job (Sylius 2.3, PHP 8.4, MySQL 8.4). Before Sylius 2.3, the CI keeps `doctrine/orm` below 3.7
-(Sylius 2.1 mappings fail its validation) and Behat on 3 (Sylius 2.1 and 2.2 declare their steps in
-annotations, which Behat 4 no longer reads). The
+job (Sylius 2.3, PHP 8.4, MySQL 8.4). On Sylius 2.2, the CI keeps Behat on 3 (Sylius 2.2
+declares its steps in annotations, which Behat 4 no longer reads). On Sylius 2.3, it keeps API Platform below 5.1, until a
+Sylius release includes [Sylius#19440](https://github.com/Sylius/Sylius/pull/19440). The
 PostgreSQL jobs create the schema from the mapping instead of running the migrations. Behat
 prerequisites: [Behat](#behat).
 

@@ -13,7 +13,9 @@ Guide for coding agents working on this repository. It complements, without repe
 
 This file only holds what reading the code will not tell you.
 
-The plugin targets Sylius 2.1, 2.2 and 2.3, Symfony 7.4 and 8 (8 with Sylius 2.3 only), PHP 8.3+.
+The plugin targets Sylius 2.2 and 2.3, Symfony 7.4 and 8 (8 with Sylius 2.3 only), PHP 8.3+. A Sylius
+version that no longer receives security fixes is dropped in a minor release
+([0026](docs/adr/0026-sylius-version-dropped-with-its-security-fixes.md)).
 It is the Sylius back office of
 [`cyllene-digital/ai-translation-bundle`](https://github.com/CylleneDigital/AiTranslationBundle)
 (`^2.0`, from Packagist): the engine, its entities and its `cyllene_digital_ai_translation`
@@ -115,9 +117,13 @@ the schema from the mapping (`database_setup: schema`), the MySQL and MariaDB jo
   application bundles `assets/admin/entrypoint.js` as `plugin-admin-entry`: rebuild after any
   change under `assets/`, nothing reloads it.
 - **`tests/TestApplication/package.json` raises `@symfony/stimulus-bridge` to `^4.0.2`**: the test
-  application's `preinstall` merges it into its own `package.json`. The 3.x loader requires
-  `webpack/lib/dependencies/LoaderDependency`, gone since webpack 5.112, and the Sylius 2.1 front
-  build fails on it (`yarn install` runs without a lockfile).
+  application's `preinstall` merges it into its own `package.json`. The 3.x loader, which
+  Sylius 2.2 still requires, needs `webpack/lib/dependencies/LoaderDependency`, gone since webpack
+  5.112 (`yarn install` runs without a lockfile).
+- **API Platform 5.1 invalidates the Sylius 2.3 container** (`lint:container`, alias of
+  `UriVariablesFromIriInterface`): the CI keeps it below 5.1 on Sylius 2.3 (`build.yaml`, the oldest
+  engine job included, and `engine.yaml`), the plugin's own requirements stay open. Drop those steps
+  once a Sylius release includes Sylius#19440.
 - Sylius needs `ext-sodium`: a PHP without it cannot run `composer install` as is. The image of
   `compose.yml` has it.
 - In a Symfony 7.4 resolution, pin the stack (`extra.symfony.require`): Composer otherwise mixes
