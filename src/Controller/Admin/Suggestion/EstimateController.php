@@ -37,7 +37,7 @@ final readonly class EstimateController
 
         if (null === $scope || null !== $refusal) {
             return new JsonResponse([
-                'message' => $this->translator->trans(($refusal ?? GenerationRefusal::UnknownScope)->value, [], 'flashes'),
+                'message' => $this->translator->trans($refusal->value, [], 'flashes'),
             ], JsonResponse::HTTP_UNPROCESSABLE_ENTITY);
         }
 
